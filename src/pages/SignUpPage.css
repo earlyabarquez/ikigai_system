@@ -1,0 +1,396 @@
+/* Background */
+.background_img {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  background-image: url("../assets/images/ikigai_background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Main Container */
+.signup-container {
+  display: flex;
+  width: 1000px;
+  height: 600px;
+  background-color: transparent;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.signup-container.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Left Side*/
+.leftside {
+  width: 50%;
+  height: 100%;
+  background-color: #fbf8ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+/* Logo Section in Middle */
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  justify-content: center;
+}
+
+.logo-circle {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  overflow: hidden;
+  animation: pulse 2s ease-in-out infinite;
+  box-shadow: 0 4px 15px rgba(255, 108, 12, 0.3);
+}
+
+.logo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.logo-section h1 {
+  font-family: katana, serif;
+  font-size: 72px;
+  font-weight: normal;
+  color: black;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.tagline {
+  font-family: "inter", sans-serif;
+  font-size: 14px;
+  color: #ff6c0c;
+  font-style: italic;
+  margin: 0;
+  font-weight: 300;
+  width: 100%;
+  text-align: center;
+}
+
+.bottom-text {
+  font-family: "inter", sans-serif;
+  font-size: 16px;
+  color: #606069;
+  line-height: 1.6;
+  margin: 0;
+  padding-bottom: 20px;
+}
+
+/* Right Side*/
+.rightside {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  position: relative;
+}
+
+.rightside::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.glass-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 35px 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  max-height: 90%;
+  overflow-y: auto;
+}
+
+/* Custom Scrollbar Styles for Glass Container */
+.glass-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.glass-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  margin: 5px 0;
+}
+
+.glass-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 108, 12, 0.6);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+.glass-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 108, 12, 0.9);
+}
+
+/* Firefox Scrollbar */
+.glass-container {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 108, 12, 0.6) rgba(255, 255, 255, 0.3);
+}
+
+.glass-container h3 {
+  font-family: "inter", sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  color: #ff6c0c;
+  margin: 0 0 8px 0;
+  text-align: center;
+}
+
+.form-subtitle {
+  font-family: "inter", sans-serif;
+  font-size: 14px;
+  color: #606069;
+  text-align: center;
+  margin: 0 0 25px 0;
+}
+
+/* Form Styles */
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  font-family: "inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  font-size: 18px;
+  color: #ff6c0c;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.input-wrapper input,
+.input-wrapper .role-select {
+  width: 100%;
+  height: 48px;
+  padding: 0 45px 0 45px;
+  font-family: "inter", sans-serif;
+  font-size: 14px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.3s ease;
+  background-color: white;
+}
+
+.input-wrapper input:focus,
+.input-wrapper .role-select:focus {
+  border-color: #ff6c0c;
+  box-shadow: 0 0 0 3px rgba(255, 108, 12, 0.1);
+}
+
+.input-wrapper input::placeholder {
+  color: #9ca3af;
+}
+
+.role-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6c0c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 20px;
+  padding-right: 45px;
+}
+
+.role-select option {
+  font-family: "inter", sans-serif;
+  padding: 10px;
+}
+
+.role-select option:disabled {
+  color: #9ca3af;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #606069;
+  transition: color 0.2s ease;
+  z-index: 1;
+}
+
+.toggle-password:hover {
+  color: #ff6c0c;
+}
+
+.toggle-password svg {
+  font-size: 18px;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 48px;
+  background: linear-gradient(135deg, #ff6c0c 0%, #ff8534 100%);
+  color: white;
+  font-family: "inter", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(255, 108, 12, 0.3);
+  margin-top: 5px;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 108, 12, 0.4);
+  background: linear-gradient(135deg, #ff8534 0%, #ff6c0c 100%);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 5px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: #e5e7eb;
+}
+
+.divider span {
+  font-family: "inter", sans-serif;
+  font-size: 13px;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.switch-mode-btn {
+  width: 100%;
+  height: 48px;
+  background-color: transparent;
+  color: #ff6c0c;
+  font-family: "inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  border: 2px solid #ff6c0c;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.switch-mode-btn:hover {
+  background-color: #ff6c0c;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 108, 12, 0.2);
+}
+
+/* Responsive*/
+@media (max-width: 1024px) {
+  .signup-container {
+    width: 90%;
+    max-width: 900px;
+  }
+}
+
+@media (max-width: 768px) {
+  .signup-container {
+    flex-direction: column;
+    width: 95%;
+    height: auto;
+    max-height: 90vh;
+  }
+
+  .leftside,
+  .rightside {
+    width: 100%;
+    padding: 30px 20px;
+  }
+
+  .leftside {
+    display: none;
+  }
+
+  .rightside {
+    min-height: 500px;
+  }
+
+  .glass-container {
+    max-height: 100%;
+  }
+}

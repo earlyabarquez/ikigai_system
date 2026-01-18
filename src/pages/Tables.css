@@ -1,0 +1,352 @@
+.tables-wrapper {
+  width: 100%;
+  height: calc(100vh - 70px);
+  padding: 20px;
+  background-color: #fbf8ef;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.tables-wrapper::-webkit-scrollbar {
+  width: 8px;
+}
+
+.tables-wrapper::-webkit-scrollbar-thumb {
+  background-color: #f97316;
+  border-radius: 10px;
+}
+
+.tables-wrapper::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+}
+
+.tables-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.tables-header h1 {
+  font-family: "inter", sans-serif;
+  font-size: 32px;
+  color: #ff6c0c;
+  margin: 0;
+}
+
+.tables-header h2 {
+  font-family: "inter", sans-serif;
+  color: #ff6c0c;
+  margin: 0;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 10px;
+}
+
+.view-toggle button {
+  padding: 10px 20px;
+  background-color: white;
+  color: #606069;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  font-family: "inter", sans-serif;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.view-toggle button:hover {
+  background-color: #ff6c0c;
+  color: white;
+  border-color: #ff6c0c;
+}
+
+.view-toggle button.active {
+  background-color: #ff6c0c;
+  color: white;
+  border-color: #ff6c0c;
+}
+
+/* Filters Container */
+.filters-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.filter-group {
+  background-color: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.filter-group h3 {
+  font-family: "inter", sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  color: #606069;
+  margin: 0 0 10px 0;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-buttons button {
+  padding: 10px 20px;
+  background-color: white;
+  border: 1px solid #ddd;
+  color: #606069;
+  border-radius: 20px;
+  font-family: "inter", sans-serif;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-buttons button:hover {
+  background-color: #ff6c0c;
+  color: white;
+  border-color: #ff6c0c;
+}
+
+.filter-buttons button.active {
+  background-color: #ff6c0c;
+  color: white;
+  border-color: #ff6c0c;
+}
+
+/* Badge styling */
+.filter-buttons button .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+/* Individual badge colors when button is NOT active */
+.badge-all {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.badge-vacant {
+  background-color: #d1fae5;
+  color: #059669;
+}
+
+.badge-occupied {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.badge-reserved {
+  background-color: #fef3c7;
+  color: #d97706;
+}
+
+/* Badge colors when button is hovered or active */
+.filter-buttons button:hover .badge,
+.filter-buttons button.active .badge {
+  background-color: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+/* Tables Grid */
+.tables-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 30px;
+  padding-bottom: 20px;
+}
+
+.table-card {
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  overflow: visible;
+}
+
+.table-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.table-top {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  border: 3px solid #ddd;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  min-height: 180px;
+  overflow: visible;
+}
+
+.table-location-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 12px;
+  background-color: #606069;
+  color: white;
+  font-family: "inter", sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 12px;
+}
+
+.table-number {
+  font-family: "inter", sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  color: #ff6c0c;
+  margin-bottom: 5px;
+  z-index: 1;
+}
+
+.table-seats {
+  font-family: "inter", sans-serif;
+  font-size: 14px;
+  color: #606069;
+  z-index: 1;
+}
+
+/* Chairs */
+.chair {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background-color: #606069;
+  border-radius: 6px;
+  z-index: 0;
+}
+
+.table-status {
+  padding: 10px;
+  text-align: center;
+  font-family: "inter", sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+  border-radius: 0 0 8px 8px;
+  z-index: 2;
+  position: relative;
+}
+
+/* Tables grouped by location */
+.tables-by-location {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding-bottom: 20px;
+}
+
+.location-section {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.location-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #ff6c0c;
+}
+
+.location-header h2 {
+  font-family: "inter", sans-serif;
+  font-size: 24px;
+  color: #ff6c0c;
+  margin: 0;
+}
+
+.table-count {
+  font-family: "inter", sans-serif;
+  font-size: 14px;
+  color: #606069;
+  background-color: #f1f1f3;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.no-results {
+  text-align: center;
+  padding: 40px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.no-results p {
+  font-family: "inter", sans-serif;
+  font-size: 16px;
+  color: #606069;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .tables-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .view-toggle {
+    width: 100%;
+  }
+
+  .view-toggle button {
+    flex: 1;
+  }
+
+  .filter-section {
+    width: 100%;
+  }
+
+  .filter-buttons {
+    flex-wrap: wrap;
+  }
+
+  .tables-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 20px;
+  }
+
+  .location-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}

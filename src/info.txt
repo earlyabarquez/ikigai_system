@@ -1,0 +1,156 @@
+Users (Roles)
+1. Dining Staff
+     - assign a table
+     - add, edit, delete an order
+     - view tables including details of order and status
+2. Kitchen Staff
+      - update individual status of ordered items
+      - view tables including details of order and status
+      - no edit and delete
+3. Cashier
+     - add a reservation
+     - assign a table 
+     - add, edit, delete an order
+     - view tables including details of order and status
+     - view total bill per table
+     - select items from order that can be discounted
+     - generate final bill
+     - generate end-of-day reports 
+4. Cafe Staff
+    - add, edit, delete an order
+    - view tables including details of order and status
+    - update availability status of items in the menu (available or not)
+5. Admin
+    - add, remove, edit users, assign role/s to user accts
+    - update menu items, prices, 
+    - generate reports
+    - add, edit, remove table names
+
+System Requirements:
+1. Web-based
+2. Mobile-friendly
+3. Db resides in on-premise server
+4. Db is portable - can be transferred to another or new server
+5. Db data can be downloadable as csv file for Excel usage
+6. GUI 
+7. Multi-user per role
+8. Security req'd per user acct
+9. Db is secure and can be locked
+
+Main Menu Items
+1. Add, edit a reservation - cashier, admin
+2. Assign, edit table - dining, cashier, admin
+3. Take order, update, edit- dining, cashier, cafe, admin
+4. View Tables and orders - all
+5. View reservations - all
+6. Update menu item availability status - cashiet, admin, cafe
+
+Reservation Info
+1. Name
+2. Contact number
+3. No. Of guests
+4. Date and time
+5. Pre-order items
+6. Notes/Other Instructions
+
+Assigned Table Names
+1. Al Fresco 1, 2, 3, 4, 5
+2. Kokoro
+3. Outside Hanami
+4. Hanami 1, 2, 3
+5. Side Dining
+6. Center Dining
+7. Zen
+8. Garden Umbrella 1, 2, 3
+
+Types of orders
+1. Dine-in
+2..Take-out
+3. Pick-up
+4. Delivery
+
+Food Menu Main Groupings - specific items will in drop-down list (refer to menu)
+1. Pizza 
+2. Pasta and Noodles
+3. Fish, Shrimp, Squid
+4. French Fries
+5. Chicken Wings
+6. Native Chicken
+7. Pork and Beef
+8. Vegetable
+9. Rice
+10. Desserts
+11. Fresh Fruit Milk Shakes
+12. Fresh Fruit Juice
+13. Soda and Water
+14. Beers
+15. Cocktails, Wines and Spirits
+16. Coffee and Tea
+17. Breads and Pastries
+
+Table Status
+1. Available
+2. Reserved
+3. Guests Seating
+4. Food Cooking
+5. Food Serving
+6. Food Served
+7. Bill Request
+8. Bill Served
+9. Paid
+10. Service Completed
+
+Food Menu Item Status
+1. Available
+2. Not Available 
+3. Limited Quantity - indicate number of available qty
+4. Sold Out
+
+
+
+High-level Process Flow
+1. Reservation
+- Cashier/Admin creates reservation as requested by guest. 
+- Reservation is visible to all
+- Only the cashier/admin can update the reservation
+
+2. Walk-in Guest
+- Dining/Cashier/Admin assigns a table; Update table status to GUESTS SEATING
+- Food order is taken by Dining/cashier/admin
+- Food order summary will be read by staff for confirmation by guest
+- food order is submitted;.
+- food order is visible to all
+- for additional food order or changes to food order, select table then add/update order
+- for changes to food order, do not permanently delete/remove items/details. Just strike out and override with new info. This is to keep historical info.  Submit to commit updates/changes.
+
+3. Take-out / Pick-up / Delivery Orders
+- dining/cashier/admin/cafe takes order
+- food order summary is reviewed for confirmation
+- food order is submitted
+- for changes to food order, do not permanently delete/remove items/details. Just strike out and override with new info. This is to keep historical info.  Submit to commit updates/changes.
+
+4. Dine-in Bill Request
+- Dining/cashier/admin clicks Bill Request
+- Dining/admin takes physical bill from cashier ang bring to guest table
+- Update status to Bill Served
+
+5. Dine-in Payment
+- Cashier updates status to Paid after payment is made
+- Update table status to AVAILABLE
+
+6. Kitchen
+- kitchen updates status of every ordered item by an R (food is cooked) and check mark when food is released from kitchen to dining
+- When food order is R, system updates table status to FOOD COOKING
+- When food order status is check, system updates table status to FOOD SERVING
+- Double check style: separately update order description AND order qty
+- kitchen clicks COMPLETE status when all items from an order are released. System checks individual status of each item before enabling COMPLETE button
+- When food order status is COMPLETE, system updates table status to FOOD SERVED
+- kitchen can not make changes or updates to the order
+- all orders for the day, regardless of status, are viewable by kitchen
+
+Good evening, JP!  To start with:
+1. Daily / Weekly / Monthly Sales
+      A. Dine-in
+      B. Take-out / Pick-up
+      C. Delivery
+2. Sales by menu item (daily, weekly, monthly)

@@ -1,0 +1,47 @@
+.side-navbar {
+  width: 200px;
+  height: calc(100vh - 70px);
+  padding: 0px 10px;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background-color: white;
+  position: fixed;
+  top: 70px;
+  font-family: "inter";
+  transition: all 0.5s;
+  left: -200px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.side-navbar.active {
+  left: 0;
+}
+
+ul {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  gap: 12px;
+}
+ul li {
+  list-style-type: none;
+}
+ul li a {
+  padding: 5px 5px;
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  align-items: center;
+  list-style-type: none;
+  text-decoration: none;
+  color: #606069;
+  font-size: 14px;
+  border-radius: 2px;
+}
+
+ul li a:hover,
+ul li a.active {
+  transition: 0.3 ease;
+  color: white;
+  background: #ff6c0c;
+}

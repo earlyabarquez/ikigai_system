@@ -1,0 +1,114 @@
+@font-face {
+  font-family: "inter";
+  src: url("./assets/fonts/inter.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "katana";
+  src: url("./assets/fonts/katana.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: #fbf8ef;
+  scroll-behavior: smooth;
+  overflow: hidden;
+}
+.app-layout {
+  display: flex;
+  height: calc(100vh - 70px);
+  overflow: hidden;
+}
+
+.main {
+  flex: 1;
+  background-color: #fbf8ef;
+  transition: margin-left 0.5s ease;
+  overflow: hidden;
+  height: 100%;
+}
+
+.main.shifted {
+  margin-left: 200px;
+}
+header {
+  width: 100%;
+  max-width: 100%;
+  height: 70px;
+  display: flex;
+  padding: 0px 10px;
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 100;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 50%;
+  height: 100%;
+  font-family: katana;
+  font-size: 16px;
+  background-color: white;
+  color: black;
+}
+.header-right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  width: 50%;
+  height: 100%;
+  font-size: 16px;
+  background-color: white;
+  color: black;
+  justify-content: flex-end;
+}
+.header-right p {
+  margin: 0;
+}
+
+.profile {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+}
+.staff-name {
+  font-family: inter;
+  font-size: 14px;
+  color: #606069;
+  font-weight: bold;
+}
+.position {
+  color: #ff6c0c;
+}
+.header-right .container {
+  display: flex;
+  flex-direction: column;
+  font-family: inter;
+  font-size: 12px;
+}
+.menu-btn {
+  font-size: 24px;
+  cursor: pointer;
+  color: #606069;
+}
+.menu-btn:hover {
+  transition: 1s ease;
+  color: #ff6c0c;
+}
+.logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
